@@ -92,18 +92,18 @@ export default function AdminPage() {
       <div className="max-w-6xl mx-auto p-6 relative"> {/* زدت العرض قليلاً للجدول */}
         
         {/* تأثير التوهج الخلفي */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-fuchsia-600/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 bg-fuchsia-600/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
 
-        <Card className="bg-slate-900/60 border border-slate-700/50 backdrop-blur-md shadow-2xl rounded-3xl mt-10 overflow-hidden relative min-h-[600px]">
+        <Card className="bg-slate-900/60 border border-slate-700/50 backdrop-blur-md shadow-2xl rounded-3xl mt-10 overflow-hidden relative min-h-150">
           
           {/* الشريط العلوي الملون */}
-          <div className="h-1.5 w-full bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500"></div>
+          <div className="h-1.5 w-full bg-linear-to-r from-blue-500 via-violet-500 to-fuchsia-500"></div>
 
           <CardHeader className="pb-4 pt-8 px-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               {/* العنوان */}
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-gradient-to-br from-violet-500 to-fuchsia-600 rounded-2xl shadow-lg shadow-violet-500/25">
+                <div className="p-3 bg-linear-to-br from-violet-500 to-fuchsia-600 rounded-2xl shadow-lg shadow-violet-500/25">
                   <Sparkles className="text-white w-6 h-6" />
                 </div>
                 <div>
@@ -120,7 +120,7 @@ export default function AdminPage() {
                   onClick={() => setActiveTab('upload')}
                   className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold transition-all duration-300 ${
                     activeTab === 'upload'
-                      ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-violet-500/20'
+                      ? 'bg-linear-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-violet-500/20'
                       : 'text-slate-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -130,7 +130,7 @@ export default function AdminPage() {
                   onClick={() => setActiveTab('manage')}
                   className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold transition-all duration-300 ${
                     activeTab === 'manage'
-                      ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-violet-500/20'
+                      ? 'bg-linear-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-violet-500/20'
                       : 'text-slate-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -151,7 +151,7 @@ export default function AdminPage() {
                   { id: 'category', label: 'التصنيف', placeholder: 'كادر، امتحانات، إداري...' },
                 ].map((field) => (
                   <div key={field.id} className="space-y-2">
-                    <label className="text-sm font-bold text-slate-300 uppercase tracking-wider text-xs">{field.label}</label>
+                    <label className="text-sm font-bold text-slate-300 uppercase tracking-wider">{field.label}</label>
                     <Input 
                       placeholder={field.placeholder} 
                       value={form[field.id as keyof typeof form] as string} 
@@ -163,29 +163,33 @@ export default function AdminPage() {
                 ))}
 
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-300 uppercase tracking-wider text-xs">تاريخ القرار</label>
-                  <Input type="date" value={form.date} onChange={e => setForm({...form, date: e.target.value})} required className="bg-slate-950/50 border-slate-700 text-white focus:border-violet-500 focus:ring-violet-500/50 transition-all h-12 rounded-xl [color-scheme:dark]" />
+                  <label className="text-sm font-bold text-slate-300 uppercase tracking-wider">تاريخ القرار</label>
+                  <Input type="date" value={form.date} onChange={e => setForm({...form, date: e.target.value})} required className="bg-slate-950/50 border-slate-700 text-white focus:border-violet-500 focus:ring-violet-500/50 transition-all h-12 rounded-xl scheme-dark" />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-300 uppercase tracking-wider text-xs">نوع القرار</label>
+                  <label className="text-sm font-bold text-slate-300 uppercase tracking-wider">نوع القرار</label>
                   <select value={form.type} onChange={e => setForm({...form, type: e.target.value})} className="w-full bg-slate-950/50 border border-slate-700 text-white p-3 rounded-xl focus:border-violet-500 focus:ring-violet-500/50 outline-none transition-all h-12 appearance-none cursor-pointer hover:bg-slate-900">
-                    <option value="قرار" className="bg-slate-900 text-white">قرار</option>
-                    <option value="تعديل" className="bg-slate-900 text-white">تعديل</option>
+                    <option value="قانون" className="bg-slate-900 text-white">قانون</option>
+                    <option value="تعديل قانون" className="bg-slate-900 text-white">تعديل قانون</option>
+                    <option value="قرار وزارى" className="bg-slate-900 text-white">قرار وزارى</option>
+                     <option value="تعديل قرار" className="bg-slate-900 text-white">تعديل قرار</option>
+                    <option value="لائحة " className="bg-slate-900 text-white">لائحة</option>
+                    <option value="فتوى تشريعية" className="bg-slate-900 text-white">فتوى تشريعية</option>
                   </select>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-300 uppercase tracking-wider text-xs">الملف (PDF)</label>
+                  <label className="text-sm font-bold text-slate-300 uppercase tracking-wider">الملف (PDF)</label>
                   <Input type="file" accept=".pdf,.doc,.docx,.jpg,.png" onChange={e => setForm({...form, file: e.target.files?.[0] || null})} required className="bg-slate-950/50 border-slate-700 text-white file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-violet-600 file:text-white hover:file:bg-violet-500 cursor-pointer h-12 rounded-xl" />
                 </div>
 
                 <div className="md:col-span-2 space-y-2">
-                  <label className="text-sm font-bold text-slate-300 uppercase tracking-wider text-xs">ملخص القرار</label>
+                  <label className="text-sm font-bold text-slate-300 uppercase tracking-wider">ملخص القرار</label>
                   <textarea placeholder="اكتب ملخصاً مختصراً..." className="w-full bg-slate-950/50 border-slate-700 p-4 rounded-xl h-32 text-white placeholder:text-slate-600 focus:border-violet-500 focus:ring-violet-500/50 outline-none resize-none transition-all" value={form.summary} onChange={e => setForm({...form, summary: e.target.value})}></textarea>
                 </div>
                 
-                <Button type="submit" disabled={uploading} className="md:col-span-2 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-600 hover:from-violet-500 hover:via-fuchsia-500 hover:to-pink-500 text-white h-14 text-base font-bold tracking-wide shadow-[0_0_20px_rgba(192,38,211,0.4)] hover:shadow-[0_0_30px_rgba(192,38,211,0.6)] transition-all duration-300 rounded-xl border border-white/10">
+                <Button type="submit" disabled={uploading} className="md:col-span-2 bg-linear-to-r from-violet-600 via-fuchsia-600 to-pink-600 hover:from-violet-500 hover:via-fuchsia-500 hover:to-pink-500 text-white h-14 text-base font-bold tracking-wide shadow-[0_0_20px_rgba(192,38,211,0.4)] hover:shadow-[0_0_30px_rgba(192,38,211,0.6)] transition-all duration-300 rounded-xl border border-white/10">
                   {uploading ? <><Loader2 className="animate-spin ml-2" /> جاري الرفع...</> : <><Upload className="ml-2" /> حفظ ونشر القرار</>}
                 </Button>
               </form>
@@ -222,7 +226,7 @@ export default function AdminPage() {
                                   <div className="bg-violet-500/10 p-2 rounded-lg text-violet-400">
                                     <FileText size={18} />
                                   </div>
-                                  <div className="font-medium text-slate-200 truncate max-w-[250px]" title={dec.title}>
+                                  <div className="font-medium text-slate-200 truncate max-w-62.5" title={dec.title}>
                                     {dec.title}
                                   </div>
                                 </div>
